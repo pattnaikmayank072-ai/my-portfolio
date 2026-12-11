@@ -1,0 +1,20 @@
+import { ArrowDown, ArrowRight, ArrowUpRight, Braces, MapPin, Sparkles } from 'lucide-react'
+import { Projects } from '@/components/portfolio/projects'
+import { Education } from '@/components/portfolio/education'
+import { cms } from '@/lib/cms'
+
+export default async function Page() {
+  const profile = await cms.getEntry('profile', 'mayank')
+  const projectEntries = await cms.getEntries('projects')
+  if (!profile) return null
+  const person = profile.data
+  const projects = projectEntries.map(entry => entry.data).sort((a, b) => a.order - b.order)
+
+  return <main><header className="site-header"><a href="#top" className="wordmark" aria-label="Mayank Pattnaik home"><span className="mark">m<span>.</span></span><span>MAYANK<br />PATTNAIK</span></a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav><a href={person.github} className="header-link" target="_blank" rel="noreferrer">LET&apos;S CONNECT <ArrowUpRight size={15} /></a></header>
+  <section id="top" className="hero"><div className="hero-copy"><p className="eyebrow hero-eyebrow"><span>+</span> HELLO, I&apos;M MAYANK</p><h1>Curious mind.<br /><span>Thoughtful</span><br />builder<span className="period">.</span></h1><p className="hero-description">{person.introduction}</p><div className="hero-actions"><a className="button-primary" href="#work">Explore my work <ArrowDown size={17} /></a><a className="button-text" href={person.github} target="_blank" rel="noreferrer"><Braces size={18} /> GitHub <ArrowUpRight size={15} /></a></div></div><div className="hero-art"><div className="art-top"><span>THE DEVELOPER&apos;S NOTEBOOK</span><span>EST. WITH CURIOSITY +</span></div><div className="art-center"><div className="art-outline"><img className="profile-photo" src="/github-profile.jpg" alt="Mayank Pattnaik" /></div></div><div className="art-bottom"><span>ALWAYS LEARNING.<br />ALWAYS BUILDING.</span><span>AI / CODE / IDEAS<br />BHUBANESWAR, IN</span></div><div className="art-label"><span>+</span><div>MADE WITH<br /><strong>CURIOSITY</strong></div><ArrowUpRight size={17} /></div></div><div className="hero-bottom"><span><MapPin size={15} /> BASED IN {person.location.toUpperCase()}</span><span>SCROLL TO EXPLORE <ArrowDown size={14} /></span></div></section>
+  <div className="ticker" aria-label="Areas of interest"><span>ARTIFICIAL INTELLIGENCE</span><b>+</b><span>MACHINE LEARNING</span><b>+</b><span>CREATIVE PROBLEM SOLVING</span><b>+</b><span>BUILDING FOR PEOPLE</span><b>+</b></div>
+  <Projects projects={projects} />
+  <section className="section about-section" id="about"><div className="about-label"><p className="eyebrow"><span>+</span> A LITTLE ABOUT ME</p><div className="about-stamp"><span>MP</span><small>THINK · MAKE · LEARN</small></div></div><div className="about-content"><h2>Good ideas start with <span>curiosity.</span></h2><p>{person.about}</p><div className="about-details"><div><Braces size={20} /><span>MY TOOLKIT</span><strong>Python, TypeScript,<br />TensorFlow &amp; Streamlit</strong></div><div><Sparkles size={20} /><span>WHAT DRIVES ME</span><strong>Learning by doing.<br />Building with purpose.</strong></div></div></div></section>
+  <Education education={person.education} certifications={person.certifications} linkedin={person.linkedin} />
+  <section className="contact-section" id="contact"><div className="contact-inner"><p className="eyebrow"><span>+</span> WHAT&apos;S NEXT?</p><div className="contact-main"><h2>Let&apos;s make<br /><span>something</span> matter.</h2><div><p>Have an idea, a question, or just want to say hello? Find me on GitHub.</p><a href={person.github} target="_blank" rel="noreferrer" className="contact-button">Connect with me <ArrowRight size={19} /></a></div></div><div className="contact-bottom"><span>THANKS FOR STOPPING BY +</span><a href="#top">BACK TO TOP ↑</a></div></div></section><footer className="footer"><span>© {new Date().getFullYear()} {person.name.toUpperCase()}</span><span>DESIGNED FOR WHAT&apos;S NEXT.</span><a href={person.github} target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={14} /></a></footer></main>
+}
